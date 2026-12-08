@@ -1,6 +1,7 @@
 ﻿using Labyrinth.Build;
 using Labyrinth.Crawl;
 using Labyrinth.Tiles;
+using Labyrinth.Items;
 
 namespace LabyrinthTest.Crawl;
 
@@ -115,25 +116,73 @@ public class LabyrinthCrawlerTest
     [Test]
     public void TurnLeftFacesWestTile()
     {
-        Assert.That(false);
+        var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                |x |
+                +--+
+                """));
+        var test = laby.NewCrawler();
+        ((Crawler)test).TurnLeft();
+
+        Assert.That(test.Direction, Is.EqualTo(Direction.West));
     }
 
     [Test]
     public void WalkReturnsInventoryAndChangesPositionAndFacingTile()
     {
-        Assert.That(false);
+        var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                |  |
+                |x |
+                +--+
+                """));
+        var test = laby.NewCrawler();
+        var previousPosition = (test.X, test.Y);
+        var previousTile = test.FacingTile;
+        var inventory = ((Crawler)test).Walk();
+
+        using var all = Assert.EnterMultipleScope();
+        
+        Assert.That((test.X, test.Y), Is.Not.EqualTo(previousPosition));
+        Assert.That(test.FacingTile, Is.Not.EqualTo(previousTile));
+        Assert.That(inventory, Is.InstanceOf<Inventory>());
     }
 
     [Test]
     public void TurnAndWalkReturnsInventoryChangesPositionAndFacingTile()
     {
-        Assert.That(false);
+        var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                |  |
+                |x |
+                +--+
+                """));
+        var test = laby.NewCrawler();
+        var previousPosition = (test.X, test.Y);
+        var previousTile = test.FacingTile;
+        ((Crawler)test).TurnRight();
+        var inventory = ((Crawler)test).Walk();
+
+        using var all = Assert.EnterMultipleScope();
+        
+        Assert.That((test.X, test.Y), Is.Not.EqualTo(previousPosition));
+        Assert.That(test.FacingTile, Is.Not.EqualTo(previousTile));
+        Assert.That(test.Direction, Is.EqualTo(Direction.East));
+        Assert.That(inventory, Is.InstanceOf<Inventory>());
     }
 
     [Test]
     public void WalkOnNonTraversableTileThrowsInvalidOperationException()
     {
-        Assert.That(false);
+       var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                |  |
+                |- |
+                |x |
+                +--+
+                """));
+        var test = laby.NewCrawler();
+       Assert.Throws<InvalidOperationException>(() => ((Crawler)test).Walk());
     }
     #endregion
 
@@ -141,13 +190,39 @@ public class LabyrinthCrawlerTest
     [Test]
     public void WalkInARoomWithAnItem()
     {
-        Assert.That(false);
+        var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                |k/|
+                |x |
+                +--+
+                """));
+        
+        var test = laby.NewCrawler();
+        var inventory = test.Walk();
+        
+        Assert.That(((Crawler)test).Inventory, Is.Not.Null);
     }
 
     [Test]
     public void WalkUseAWrongKeyToOpenADoor()
     {
-        Assert.That(false);
+        var laby = new Labyrinth.Labyrinth(new AsciiParser("""
+                +--+
+                | k|
+                +-/|
+                /xk|
+                +--+
+                """));
+        
+        var test = laby.NewCrawler();
+
+        ((Crawler)test).TurnRight();
+        ((Crawler)test).Walk();
+        
+        ((Crawler)test).TurnLeft();
+        ((Door)test.FacingTile).Open(((Crawler)test).Inventory);
+        
+        Assert.Throws<InvalidOperationException>(() => test.Walk());
     }
 
     [Test]
@@ -160,11 +235,11 @@ public class LabyrinthCrawlerTest
                 """));
         var test = laby.NewCrawler();
 
-        test.Direction.TurnRight();
+        ((Crawler)test).TurnRight();
 
         var inventory = test.Walk();
 
-        test.Direction.TurnRight();
+        ((Crawler)test).TurnRight();
         ((Door)test.FacingTile).Open(inventory);
 
         test.Walk();

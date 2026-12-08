@@ -1,4 +1,5 @@
-﻿using Labyrinth.Items;
+﻿using Labyrinth.Events;
+using Labyrinth.Items;
 using Labyrinth.Tiles;
 
 namespace Labyrinth.Build
@@ -6,7 +7,9 @@ namespace Labyrinth.Build
     public interface IBuilder
     {
         static readonly (int, int) InvalidPosition = (-1, -1);
+        
+        event EventHandler<StartEventArgs>? StartPositionParsed;
 
-        Tile[,] Build(out (int, int) startPosition);
+        Tile[,] Build();
     }
 }
