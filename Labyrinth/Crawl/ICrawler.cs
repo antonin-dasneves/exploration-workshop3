@@ -28,6 +28,10 @@ namespace Labyrinth.Crawl
         /// </summary>
         Tile FacingTile { get; }
 
+        void TurnLeft();
+
+        void TurnRight();
+
         /// <summary>
         /// Pass the tile in front of the crawler and move into it.
         /// </summary>

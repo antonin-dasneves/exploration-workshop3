@@ -77,7 +77,7 @@ public class LabyrinthCrawlerTest
                 +--+
                 """));
         var test = laby.NewCrawler();
-        ((Crawler)test).TurnLeft();
+        test.TurnLeft();
 
         Assert.That(test.FacingTile, Is.EqualTo(Outside.Singleton));
     }
@@ -91,7 +91,7 @@ public class LabyrinthCrawlerTest
                 +--+
                 """));
         var test = laby.NewCrawler();
-        ((Crawler)test).TurnRight();
+        test.TurnRight();
 
         Assert.That(test.FacingTile, Is.EqualTo(Outside.Singleton));
     }
@@ -105,8 +105,8 @@ public class LabyrinthCrawlerTest
                 +x-+
                 """));
         var test = laby.NewCrawler();
-        ((Crawler)test).TurnRight();
-        ((Crawler)test).TurnRight();
+        test.TurnRight();
+        test.TurnRight();
 
         Assert.That(test.FacingTile, Is.EqualTo(Outside.Singleton));
     }
@@ -122,7 +122,7 @@ public class LabyrinthCrawlerTest
                 +--+
                 """));
         var test = laby.NewCrawler();
-        ((Crawler)test).TurnLeft();
+        test.TurnLeft();
 
         Assert.That(test.Direction, Is.EqualTo(Direction.West));
     }
@@ -139,7 +139,7 @@ public class LabyrinthCrawlerTest
         var test = laby.NewCrawler();
         var previousPosition = (test.X, test.Y);
         var previousTile = test.FacingTile;
-        var inventory = ((Crawler)test).Walk();
+        var inventory = test.Walk();
 
         using var all = Assert.EnterMultipleScope();
         
@@ -160,8 +160,8 @@ public class LabyrinthCrawlerTest
         var test = laby.NewCrawler();
         var previousPosition = (test.X, test.Y);
         var previousTile = test.FacingTile;
-        ((Crawler)test).TurnRight();
-        var inventory = ((Crawler)test).Walk();
+        test.TurnRight();
+        var inventory = test.Walk();
 
         using var all = Assert.EnterMultipleScope();
         
@@ -182,7 +182,7 @@ public class LabyrinthCrawlerTest
                 +--+
                 """));
         var test = laby.NewCrawler();
-       Assert.Throws<InvalidOperationException>(() => ((Crawler)test).Walk());
+       Assert.Throws<InvalidOperationException>(() => test.Walk());
     }
     #endregion
 
@@ -216,10 +216,10 @@ public class LabyrinthCrawlerTest
         
         var test = laby.NewCrawler();
 
-        ((Crawler)test).TurnRight();
-        ((Crawler)test).Walk();
+        test.TurnRight();
+        test.Walk();
         
-        ((Crawler)test).TurnLeft();
+        test.TurnLeft();
         ((Door)test.FacingTile).Open(((Crawler)test).Inventory);
         
         Assert.Throws<InvalidOperationException>(() => test.Walk());
