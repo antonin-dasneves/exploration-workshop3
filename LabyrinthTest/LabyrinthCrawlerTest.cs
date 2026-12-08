@@ -1,7 +1,7 @@
 ﻿using Labyrinth.Build;
 using Labyrinth.Crawl;
-using Labyrinth.Tiles;
 using Labyrinth.Items;
+using Labyrinth.Tiles;
 
 namespace LabyrinthTest.Crawl;
 
@@ -235,11 +235,11 @@ public class LabyrinthCrawlerTest
                 """));
         var test = laby.NewCrawler();
 
-        ((Crawler)test).TurnRight();
+        test.Direction.TurnRight();
 
         var inventory = test.Walk();
 
-        ((Crawler)test).TurnRight();
+        test.Direction.TurnRight();
         ((Door)test.FacingTile).Open(inventory);
 
         test.Walk();
